@@ -1,1 +1,1185 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celeste - Transform Your Future 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Using fallback fonts similar to Product Sans if not available locally -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #004b24;
+            --secondary: #94f035;
+            --accent: #ffeb3b;
+            --light: #ffffff;
+            --dark: #0a0a0a;
+            --text: #ffffff;
+            --text-light: #e0e0e0;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --gradient-primary: linear-gradient(135deg, #004b24 0%, #0a7a3f 50%, #94f035 100%);
+            --gradient-secondary: linear-gradient(135deg, #94f035 0%, #ffeb3b 100%);
+            --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            --gradient-hero: linear-gradient(135deg, rgba(0, 75, 36, 0.9) 0%, rgba(10, 122, 63, 0.8) 50%, rgba(148, 240, 53, 0.7) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--gradient-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(148, 240, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 235, 59, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 75, 36, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-secondary);
+            border-radius: 4px;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Typography */
+        /* Simulating Product Sans with Montserrat fallback */
+        h1, h2, h3, .logo {
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif; 
+        }
+
+        h1 { 
+            font-size: clamp(2.2rem, 5vw, 3.5rem); 
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        h2 { 
+            font-size: clamp(1.8rem, 4vw, 2.5rem); 
+            color: var(--secondary);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        h3 { 
+            font-size: clamp(1.4rem, 3vw, 1.8rem); 
+            color: var(--light);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        p { 
+            margin-bottom: 1rem; 
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        
+        /* Glass Card Effect */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 75, 36, 0.2);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-secondary);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(148, 240, 53, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(148, 240, 53, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(148, 240, 53, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-icon i {
+            margin-right: 8px;
+        }
+        
+        /* --- NAVBAR (UPDATED) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1002; /* Above mobile menu */
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(148, 240, 53, 0.3);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(148, 240, 53, 0.1);
+            color: var(--secondary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-secondary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Hide the specific buttons inside the nav list on mobile (we will create a standalone one) */
+        .nav-mobile-only-btn {
+            display: none; /* Hidden on desktop */
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            position: relative;
+            z-index: 1003;
+            background: transparent;
+            border: none;
+        }
+
+        .hamburger span {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            left: 0;
+        }
+
+        .hamburger span:nth-child(1) { top: 6px; }
+        .hamburger span:nth-child(2) { top: 13px; }
+        .hamburger span:nth-child(3) { top: 20px; }
+
+        .hamburger.active span:nth-child(1) { top: 13px; transform: rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { top: 13px; transform: rotate(-45deg); }
+
+        /* --- MOBILE HEADER CONTROLS (NEW) --- */
+        .mobile-header-controls {
+            display: none; /* Hidden on desktop */
+            align-items: center;
+            gap: 15px;
+            z-index: 1002;
+        }
+
+        /* Small CTA for Mobile Header */
+        .mobile-header-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 30px;
+            background: var(--gradient-secondary);
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(148, 240, 53, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .mobile-header-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-hero);
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 70% 30%, rgba(148, 240, 53, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255, 235, 59, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero-text h1 { margin-bottom: 1.5rem; animation: fadeInLeft 1s ease; }
+        .hero-text p { font-size: 1.1rem; margin-bottom: 2rem; animation: fadeInLeft 1s ease 0.2s both; }
+        .hero-buttons { display: flex; gap: 20px; animation: fadeInLeft 1s ease 0.4s both; }
+        
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .hero-image:hover { transform: scale(1.02); }
+        
+        /* --- SECTIONS COMMON --- */
+        section { padding: 80px 0; position: relative; }
+        .section-header { margin-bottom: 50px; }
+        .section-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255, 235, 59, 0.1);
+            border-radius: 20px;
+        }
+        
+        /* --- ABOUT SECTION --- */
+        .about { background: linear-gradient(135deg, rgba(0, 75, 36, 0.2) 0%, rgba(10, 122, 63, 0.1) 100%); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text { padding: 30px; border-radius: 16px; }
+        .about-image { width: 100%; border-radius: 20px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); transition: transform 0.3s ease; }
+        .about-image:hover { transform: scale(1.02) translateY(-5px); }
+        
+        /* --- FEATURES MARQUEE --- */
+        .features { background: linear-gradient(135deg, rgba(0, 75, 36, 0.1) 0%, rgba(10, 122, 63, 0.05) 100%); overflow: hidden; padding: 80px 0 100px; }
+        
+        .marquee-container { position: relative; width: 100%; overflow: hidden; margin-top: 50px; }
+        .marquee { display: flex; animation: scroll-left 25s linear infinite; width: fit-content; }
+        
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        
+        .marquee-content { display: flex; gap: 30px; padding: 0 15px; }
+        
+        .feature-card {
+            flex: 0 0 auto;
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 75, 36, 0.2);
+        }
+        
+        .feature-card:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(148, 240, 53, 0.3); }
+        
+        .feature-image { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; transition: transform 0.3s ease; }
+        .feature-card:hover .feature-image { transform: scale(1.05); }
+        .feature-title { font-size: 1.2rem; font-weight: 600; color: var(--secondary); margin-bottom: 10px; }
+        .feature-description { color: var(--text-light); font-size: 0.9rem; }
+        
+        .marquee-container:hover .marquee { animation-play-state: paused; }
+        
+        /* --- PACKAGES SECTION --- */
+        .packages { background: linear-gradient(135deg, rgba(0, 75, 36, 0.2) 0%, rgba(10, 122, 63, 0.1) 100%); }
+        
+        .package-toggle { display: flex; justify-content: center; margin-bottom: 40px; gap: 20px; }
+
+        .package-toggle-btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .package-toggle-btn.active {
+            background: var(--gradient-secondary);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(148, 240, 53, 0.3);
+        }
+        .package-toggle-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.2); }
+
+        .package-content { display: none; }
+        .package-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .package-card { overflow: hidden; transition: all 0.3s ease; margin-bottom: 30px; }
+        .package-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(148, 240, 53, 0.3); }
+        
+        .package-header { background: var(--gradient-primary); color: white; padding: 30px; text-align: center; }
+        .package-header h3 { color: var(--light); font-size: 1.8rem; margin-bottom: 10px; }
+        .package-price { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; color: var(--accent); }
+        .package-features { padding: 20px; }
+
+        .feature-row { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+
+        .feature-item {
+            flex: 1 1 calc(50% - 15px);
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+        .feature-item:hover { background: rgba(148, 240, 53, 0.1); transform: translateY(-3px); }
+
+        .feature-icon-small {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .feature-details { flex-grow: 1; }
+        .feature-name { font-weight: 600; font-size: 12px; margin-bottom: 2px; color: var(--secondary); }
+        .feature-value { font-size: 11px; color: var(--text-light); }
+        .package-button { width: 100%; padding: 15px; font-size: 1rem; margin-top: 20px; }
+        .package-image { width: 100%; height: 160px; object-fit: cover; }
+        
+        /* --- FLYER SECTION --- */
+        .flyer-container { display: flex; justify-content: center; }
+        
+        /* --- FAQ SECTION --- */
+        .faq-container { max-width: 800px; margin: 50px auto 0; }
+        .faq-item { margin-bottom: 15px; transition: all 0.3s ease; }
+        .faq-item.active { box-shadow: 0 10px 30px rgba(148, 240, 53, 0.2); }
+        
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            color: var(--light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .faq-question:hover { background: rgba(148, 240, 53, 0.05); padding-left: 25px; }
+        .faq-question::after {
+            content: '\f067';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 20px 20px; }
+        
+        /* --- CTA SECTION --- */
+        .cta {
+            background: var(--gradient-secondary);
+            color: var(--primary);
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23004b24" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        .cta h2, .cta p { color: var(--primary); position: relative; z-index: 1; }
+        .cta .btn { background: var(--gradient-primary); color: var(--light); font-weight: 700; position: relative; z-index: 1; }
+        .cta .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 75, 36, 0.4); }
+        
+        /* --- FOOTER --- */
+        .footer { background: var(--gradient-dark); color: #ccc; padding: 60px 0 20px; position: relative; overflow: hidden; }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(148, 240, 53, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 235, 59, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 40px; position: relative; z-index: 1; }
+        .footer-column h3 { color: var(--light); font-size: 1.3rem; margin-bottom: 20px; position: relative; }
+        .footer-column h3::after {
+            content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 3px; background: var(--gradient-secondary); border-radius: 2px;
+        }
+        .footer-column p { color: #aaa; line-height: 1.6; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #aaa; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+        .footer-links a:hover { color: var(--secondary); transform: translateX(5px); }
+        .social-links { display: flex; gap: 12px; margin-top: 20px; }
+        .social-link {
+            width: 40px; height: 40px; border-radius: 50%; background: var(--glass-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; color: #ccc;
+            transition: all 0.3s ease; font-size: 1.1rem;
+        }
+        .social-link:hover { background: var(--gradient-secondary); transform: translateY(-3px); color: var(--primary); box-shadow: 0 5px 15px rgba(148, 240, 53, 0.4); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #888; font-size: 0.9rem; position: relative; z-index: 1; }
+        .footer-bottom a { color: var(--secondary); text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .footer-bottom a:hover { color: var(--accent); }
+
+        /* Year Badge */
+        .year-badge {
+            position: fixed; bottom: 25px; right: 25px; background: var(--gradient-primary); color: var(--light);
+            padding: 10px 20px; border-radius: 50px; font-weight: 700; font-size: 13px;
+            box-shadow: 0 5px 20px rgba(0, 75, 36, 0.4); z-index: 999;
+            animation: yearPulse 2s ease-in-out infinite; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        @keyframes yearPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* --- RESPONSIVE STYLES --- */
+        
+        /* Tablet & Below */
+        @media (max-width: 992px) {
+            .hero-content, .about-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-visual, .about-visual { order: -1; margin-bottom: 30px; }
+            .hero-text h1, .about-text h3 { text-align: center; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        
+        /* Mobile View (768px and below) */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            
+            /* Nav Links (Sidebar) */
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 100px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+            }
+            
+            .nav-links.active { right: 0; }
+            
+            .nav-links li { margin: 15px 0; width: 100%; text-align: center; }
+            .nav-links a { display: block; width: 100%; }
+
+            /* Hide the list items that were CTA buttons on desktop */
+            .nav-desktop-only-btn {
+                display: none;
+            }
+            
+            /* Show the standalone Mobile Header Controls */
+            .mobile-header-controls {
+                display: flex;
+            }
+
+            .feature-card { width: 250px; }
+            .feature-item { flex: 1 1 100%; }
+            .year-badge { bottom: 15px; right: 15px; font-size: 12px; padding: 8px 16px; }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-secondary { width: 90%; justify-content: center; }
+            section { padding: 60px 0; }
+            .package-toggle { flex-direction: column; align-items: center; gap: 10px; }
+            .package-toggle-btn { width: 200px; }
+            .feature-card { width: 220px; }
+            .feature-image { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Year Badge -->
+    <div class="year-badge">2026 EDITION</div>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="container">
+                <div class="navbar-container">
+                  <!-- Left: Logo -->
+                  <a href="#home" class="logo">
+                    <div class="logo-icon">C</div>
+                    Celeste
+                  </a>
+
+                  <!-- Middle: Navigation Links (Hidden on mobile) -->
+                  <ul class="nav-links" id="nav-links">
+                      <li><a href="#home">Home</a></li>
+                      <li><a href="#about">About</a></li>
+                      <li><a href="#features">Features</a></li>
+                      <li><a href="#packages">Packages</a></li>
+                      <li><a href="#flyer">Our Flyer</a></li>
+                      <li><a href="#faqs">FAQs</a></li>
+                      <!-- Desktop Only Buttons -->
+                      <li class="nav-desktop-only-btn">
+                          <a href="register.html" class="btn btn-primary cta-button">Get Started</a>
+                      </li>
+                      <li class="nav-desktop-only-btn">
+                          <a href="register.html" class="btn btn-primary cta-button" style="background: transparent; border: 1px solid var(--secondary); color: var(--secondary);">Sign In</a>
+                      </li>
+                  </ul>
+
+                  <!-- Right: Mobile Header Controls (Visible only on mobile) -->
+                  <div class="mobile-header-controls">
+                      <!-- Mobile Register Button -->
+                      <a href="register.html" class="mobile-header-btn">Register</a>
+                      
+                      <!-- Hamburger Icon -->
+                      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                      </button>
+                  </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text text-left">
+                        <h1>Transform Your Future in 2026</h1>
+                        <p class="text-left">Celeste is your gateway to sustainable growth and financial freedom. We provide innovative solutions that empower you to turn your potential into prosperity with cutting-edge technology and eco-friendly approaches.</p>
+                        <div class="hero-buttons">
+                            <a href="register.html" class="btn btn-primary btn-icon">
+                                <i class="fas fa-rocket"></i> Get Started
+                            </a>
+                            <a href="#about" class="btn btn-secondary">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                       <img src="ctired.jpg" alt="Celeste Hero" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-subtitle">Discover Celeste</div>
+                    <h2 class="text-left">WHAT IS CELESTE?</h2>
+                    <p class="text-center">Empowering you to build your sustainable future with innovative technology</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text text-left glass-card">
+                        <h3>Your Bridge to Sustainable Success</h3>
+                        <p>At Celeste, we're building a bridge between your aspirations and achievements, empowering you to turn innovation into income and potential into prosperity. Here, sustainable growth is your platform for success.</p>
+                        <p>Celeste is more than a platform; it's a movement of forward-thinking individuals exploring new avenues for opportunity. Our mission is simple: to equip you with the skills, tools, and platforms to build your own sustainable ventures. Earn rewards for every idea, every action, and every engagement.</p>
+                        <p>This is your all-access pass to opportunities for growth and skill development. The future is evolving—it's time you evolve with it. Welcome to Celeste 2026.</p>
+                    </div>
+                    <div class="about-visual">
+                        <img src="clogo.jpg" alt="About Celeste" class="about-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section - Marquee Style -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-subtitle">Core Components</div>
+                    <h2 class="text-left">Our Key Features</h2>
+                    <p class="text-center">Discover the core components of the Celeste ecosystem, designed to empower your journey to financial growth and sustainable expertise.</p>
+                </div>
+                
+                <!-- Marquee Container -->
+                <div class="marquee-container">
+                    <div class="marquee">
+                        <!-- First set of features -->
+                        <div class="marquee-content">
+                            <div class="feature-card">
+                                <img src="ccasino.jpg" alt="Casino" class="feature-image">
+                                <h3 class="feature-title">Casino</h3>
+                                <p class="feature-description">Experience thrilling games and earn rewards with our exclusive casino platform.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ccontent.jpg" alt="Content Creation" class="feature-image">
+                                <h3 class="feature-title">Content Creation</h3>
+                                <p class="feature-description">Monetize your creativity by sharing engaging content across our platform.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="csnap.jpg" alt="Snap Rewards" class="feature-image">
+                                <h3 class="feature-title">Snap Rewards</h3>
+                                <p class="feature-description">Capture and share your best moments to earn instant rewards.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctelegram.jpg" alt="Telegram Engagement" class="feature-image">
+                                <h3 class="feature-title">Telegram Engagement</h3>
+                                <p class="feature-description">Connect with our vibrant community on Telegram and earn for interactions.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctelegram2.jpg" alt="Telegram Premium" class="feature-image">
+                                <h3 class="feature-title">Telegram Premium</h3>
+                                <p class="feature-description">Unlock exclusive features and higher earning potential with premium.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctiktok.jpg" alt="TikTok Live" class="feature-image">
+                                <h3 class="feature-title">TikTok Live</h3>
+                                <p class="feature-description">Go live on TikTok and earn rewards for your engaging content.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctiktok2.jpg" alt="TikTok Creator" class="feature-image">
+                                <h3 class="feature-title">TikTok Creator</h3>
+                                <p class="feature-description">Join our creator program and monetize your TikTok content.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctwitter.jpg" alt="Twitter Engagement" class="feature-image">
+                                <h3 class="feature-title">Twitter Engagement</h3>
+                                <p class="feature-description">Amplify your voice on Twitter and earn for meaningful engagement.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Duplicate set for seamless loop -->
+                        <div class="marquee-content">
+                            <div class="feature-card">
+                                <img src="ccasino.jpg" alt="Casino" class="feature-image">
+                                <h3 class="feature-title">Casino</h3>
+                                <p class="feature-description">Experience thrilling games and earn rewards with our exclusive casino platform.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ccontent.jpg" alt="Content Creation" class="feature-image">
+                                <h3 class="feature-title">Content Creation</h3>
+                                <p class="feature-description">Monetize your creativity by sharing engaging content across our platform.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="csnap.jpg" alt="Snap Rewards" class="feature-image">
+                                <h3 class="feature-title">Snap Rewards</h3>
+                                <p class="feature-description">Capture and share your best moments to earn instant rewards.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctelegram.jpg" alt="Telegram Engagement" class="feature-image">
+                                <h3 class="feature-title">Telegram Engagement</h3>
+                                <p class="feature-description">Connect with our vibrant community on Telegram and earn for interactions.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctelegram2.jpg" alt="Telegram Premium" class="feature-image">
+                                <h3 class="feature-title">Telegram Premium</h3>
+                                <p class="feature-description">Unlock exclusive features and higher earning potential with premium.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctiktok.jpg" alt="TikTok Live" class="feature-image">
+                                <h3 class="feature-title">TikTok Live</h3>
+                                <p class="feature-description">Go live on TikTok and earn rewards for your engaging content.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctiktok2.jpg" alt="TikTok Creator" class="feature-image">
+                                <h3 class="feature-title">TikTok Creator</h3>
+                                <p class="feature-description">Join our creator program and monetize your TikTok content.</p>
+                            </div>
+                            <div class="feature-card">
+                                <img src="ctwitter.jpg" alt="Twitter Engagement" class="feature-image">
+                                <h3 class="feature-title">Twitter Engagement</h3>
+                                <p class="feature-description">Amplify your voice on Twitter and earn for meaningful engagement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section class="packages" id="packages">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-subtitle">Choose Your Path</div>
+                    <h2 class="text-left">Select Your Package</h2>
+                    <p class="text-center">Start your journey with the package that best fits your goals. Each option provides access to the Celeste ecosystem.</p>
+                </div>
+
+                <!-- Package Toggle Buttons -->
+                <div class="package-toggle">
+                    <button class="package-toggle-btn active" id="euro-max-btn">Euro-Max</button>
+                    <button class="package-toggle-btn" id="euro-lite-btn">Euro-Lite</button>
+                </div>
+
+                <!-- Euro-Max Package -->
+                <div class="package-content active" id="euro-max">
+                    <div class="package-card glass-card">
+                        <img src="ceuro.jpg" alt="Euro-Max Package" class="package-image">
+                        <div class="package-header">
+                            <h3>Euro-Max</h3>
+                            <div class="package-price">₦14,500</div>
+                            <p>Complete access for maximum growth</p>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-door-open"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Access Fee</div><div class="feature-value">£7.25 / N14,500</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-bolt"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Instant Credit</div><div class="feature-value">£6 / N12,000</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-gift"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Sales Reward</div><div class="feature-value">£6.35 / N12,700</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-users"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Second Gen Ref</div><div class="feature-value">£0.05 / N100</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-user-friends"></i></div>
+                                    <div class="feature-details"><div class="feature-name">First Gen Ref</div><div class="feature-value">£0.2 / N400</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-laugh"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Comedy Review</div><div class="feature-value">£2 / N4,000</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-video"></i></div>
+                                    <div class="feature-details"><div class="feature-name">TikTok Live Bonus</div><div class="feature-value">£5 / N10,000</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-camera"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Pics Upload</div><div class="feature-value">£1 / N2,000</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-eye"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Telegram Views/Likes</div><div class="feature-value">£0.5 / N1,000</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-dice"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Celeste Casino</div><div class="feature-value">Stake & Predict</div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="register.html" class="btn btn-primary package-button">Get Started Now</a>
+                    </div>
+                </div>
+
+                <!-- Euro-Lite Package -->
+                <div class="package-content" id="euro-lite">
+                    <div class="package-card glass-card">
+                        <img src="clite.jpg" alt="Euro-Lite Package" class="package-image">
+                        <div class="package-header">
+                            <h3>Euro-Lite</h3>
+                            <div class="package-price">₦8,500</div>
+                            <p>Essential access to get started</p>
+                        </div>
+                        <div class="package-features">
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-door-open"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Access Fee</div><div class="feature-value">£4.25 / N8,500</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-bolt"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Instant Credit</div><div class="feature-value">£3.50 / N7,000</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-gift"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Sales Reward</div><div class="feature-value">£3.50 / N7,000</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-users"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Indirect Gen</div><div class="feature-value">£0.15 / N300</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-laugh"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Comedy Review</div><div class="feature-value">£1 / N2,000</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-video"></i></div>
+                                    <div class="feature-details"><div class="feature-name">TikTok Live</div><div class="feature-value">£2.5 / N5,000</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-camera"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Pics Upload</div><div class="feature-value">£1 / N2,000</div></div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-eye"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Telegram Views/Likes</div><div class="feature-value">£0.5 / N1,000</div></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-item">
+                                    <div class="feature-icon-small"><i class="fas fa-dice"></i></div>
+                                    <div class="feature-details"><div class="feature-name">Celeste Casino</div><div class="feature-value">Stake & Predict</div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="register.html" class="btn btn-primary package-button">Get Started Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flyer Section -->
+        <section class="flyer-section" id="flyer">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-subtitle">Our Visual Identity</div>
+                    <h2 class="text-left">CELESTE FLYER</h2>
+                    <p class="text-center">Check out our official flyer to learn more about what Celeste has to offer.</p>
+                </div>
+                <div class="flyer-container">
+                    <img src="ctired.jpg" alt="Celeste Flyer" class="hero-image" style="max-width: 700px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faqs">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-subtitle">Got Questions?</div>
+                    <h2 class="text-left">Frequently Asked Questions</h2>
+                    <p class="text-center">Have questions? We've got answers. Here are some of the most common inquiries we receive about Celeste.</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item glass-card">
+                        <div class="faq-question">How do I earn rewards on Celeste?</div>
+                        <div class="faq-answer">
+                            At Celeste, you earn by being active and creative. Our system rewards you for your engagement, ideas, and interactions within the ecosystem. This includes connecting with brands, participating in opportunities, and growing your sustainable presence.
+                        </div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <div class="faq-question">What kind of skills can I master on Celeste?</div>
+                        <div class="faq-answer">
+                            Celeste offers a wide range of next-generation sustainable skills including digital entrepreneurship, asset management, brand networking, and more. Our courses are designed to prepare you for the future of the sustainable economy.
+                        </div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <div class="faq-question">Do I need any experience to join Celeste?</div>
+                        <div class="faq-answer">
+                            No prior experience is necessary! Celeste is designed for everyone, from beginners to seasoned professionals. Our platform provides the tools and training you need to succeed, regardless of your starting point.
+                        </div>
+                    </div>
+                    <div class="faq-item glass-card">
+                        <div class="faq-question">Is Celeste available globally?</div>
+                        <div class="faq-answer">
+                            Yes, Celeste is a global platform. We welcome members from around the world to join our movement and take advantage of the opportunities we offer for sustainable growth and financial success.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta" id="get-started">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready To Begin Your Journey?</h2>
+                    <p>Transform your future today. Click here to get started with Celeste 2026 now.</p>
+                    <a href="register.html" class="btn btn-icon">
+                        <i class="fas fa-rocket"></i> Get Started Now
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Celeste</h3>
+                    <p>Celeste provides access to opportunities for sustainable growth, skill development, and digital engagement. The Future is Yours to Command.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Celeste. All Rights Reserved.</p>
+                <p>Built By <a href="#">NIKY MEDIA </a> </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Toggle active class on clicked item
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Package Toggle
+        const euroMaxBtn = document.getElementById('euro-max-btn');
+        const euroLiteBtn = document.getElementById('euro-lite-btn');
+        const euroMaxContent = document.getElementById('euro-max');
+        const euroLiteContent = document.getElementById('euro-lite');
+
+        euroMaxBtn.addEventListener('click', () => {
+            euroMaxBtn.classList.add('active');
+            euroLiteBtn.classList.remove('active');
+            euroMaxContent.classList.add('active');
+            euroLiteContent.classList.remove('active');
+        });
+
+        euroLiteBtn.addEventListener('click', () => {
+            euroLiteBtn.classList.add('active');
+            euroMaxBtn.classList.remove('active');
+            euroLiteContent.classList.add('active');
+            euroMaxContent.classList.remove('active');
+        });
+
+        // Optimize image loading
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.loading = 'lazy';
+            });
+        });
+    </script>
+</body>
+</html>
